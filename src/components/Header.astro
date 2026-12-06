@@ -1,0 +1,78 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Magic Nails home">
+      <span class="brand-monogram" aria-hidden="true">MN</span>
+      <span class="brand-text">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub">Brookside · Williamson Rd</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#experience">The Salon</a>
+      <a href="#services">Services</a>
+      <a href="#team">Our Team</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit &amp; Hours</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BUSINESS.phoneHref} class="header-phone">{BUSINESS.phoneDisplay}</a>
+      <button type="button" class="btn btn-obsidian btn-sm js-open-booking">
+        Request Appointment
+      </button>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <span class="brand-name">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">
+        &times;
+      </button>
+    </div>
+
+    <div class="status-pill js-open-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="js-status-text">Mon–Sat · 10 AM – 7 PM</span>
+    </div>
+
+    <nav class="drawer-links" aria-label="Mobile links">
+      <a href="#experience" data-close-drawer>The Salon</a>
+      <a href="#services" data-close-drawer>Services Menu</a>
+      <a href="#team" data-close-drawer>Team &amp; Amenities</a>
+      <a href="#portfolio" data-close-drawer>Nail Portfolio</a>
+      <a href="#reviews" data-close-drawer>Google Reviews</a>
+      <a href="#visit" data-close-drawer>Brookside Location</a>
+    </nav>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-rose js-open-booking">
+        Request Appointment
+      </button>
+      <a href={BUSINESS.phoneHref} class="btn btn-outline-dark">
+        Call {BUSINESS.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</div>

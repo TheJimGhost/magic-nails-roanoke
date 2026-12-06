@@ -1,0 +1,125 @@
+---
+import { BOOKING_SERVICES, BUSINESS, TECHNICIANS } from "../data/business";
+---
+
+<div
+  class="modal"
+  id="booking-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-modal-title"
+  aria-hidden="true"
+>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button
+      type="button"
+      class="modal-close"
+      data-close-modal
+      aria-label="Close appointment request modal"
+    >
+      &times;
+    </button>
+
+    <div id="booking-form-view">
+      <span class="eyebrow">{BUSINESS.name} · Brookside</span>
+      <h2 class="modal-title" id="booking-modal-title">Request Your Appointment</h2>
+      <p class="modal-sub">
+        Pick your treatment and preferred window. We’ll prepare an instant text message or direct
+        call to the salon at <strong>{BUSINESS.phoneDisplay}</strong>.
+      </p>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="bk-service">Service</label>
+          <select id="bk-service" name="service">
+            {BOOKING_SERVICES.map((srv) => <option value={srv}>{srv}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bk-tech">Technician Preference</label>
+          <select id="bk-tech" name="tech">
+            {TECHNICIANS.map((tech) => <option value={tech}>{tech}</option>)}
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="bk-day">Preferred Day</label>
+            <select id="bk-day" name="day">
+              <option value="Today (Walk-In / Same Day)">Today (Same Day)</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bk-time">Time Window</label>
+            <select id="bk-time" name="time">
+              <option value="Morning (10 AM – 12 PM)">Morning (10 AM – 12 PM)</option>
+              <option value="Midday (12 PM – 3 PM)">Midday (12 PM – 3 PM)</option>
+              <option value="Late Afternoon (3 PM – 6 PM)">Late Afternoon (3 PM – 6 PM)</option>
+              <option value="Next Available Slot">Next Available Slot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bk-name">Your Name</label>
+          <input
+            id="bk-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g., Michelle"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="bk-notes">Optional Design or Waxing Note</label>
+          <input
+            id="bk-notes"
+            name="notes"
+            type="text"
+            placeholder="e.g., Almond French dip + brow wax"
+          />
+        </div>
+
+        <p class="form-error" id="booking-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-obsidian">
+          Prepare Appointment Request
+        </button>
+      </form>
+    </div>
+
+    <div id="booking-confirm-view" hidden>
+      <span class="eyebrow">Ready to Send</span>
+      <h2 class="modal-title">Confirm With Magic Nails</h2>
+      <p class="modal-sub">
+        Send your pre-filled text message directly to {BUSINESS.name}, or call the front desk now
+        to confirm chair availability.
+      </p>
+
+      <div class="confirm-box" id="confirm-summary"></div>
+
+      <div class="confirm-actions">
+        <a id="sms-launch-btn" href={`sms:${BUSINESS.phoneE164}`} class="btn btn-rose">
+          Text Request to {BUSINESS.phoneDisplay}
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-obsidian">
+          Call {BUSINESS.phoneDisplay} Directly
+        </a>
+        <button type="button" class="btn btn-outline-dark" id="booking-reset-btn">
+          Edit Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

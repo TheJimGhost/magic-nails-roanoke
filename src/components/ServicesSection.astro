@@ -1,0 +1,119 @@
+---
+import { BUSINESS, SERVICES } from "../data/business";
+---
+
+<section class="section section-pearl" id="services">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Curated Service Menu</span>
+        <h2 class="section-title">
+          Acrylics, Dip, Pedicures <em>&amp; Waxing</em>
+        </h2>
+        <p class="section-intro">
+          Filter by treatment below to explore our core Brookside services. Pricing is confirmed
+          in-salon based on length, shape, and custom art — call us anytime for quick guidance.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter nail salon services">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          role="tab"
+          aria-selected="true"
+          data-service-filter="all"
+        >
+          All Services
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-service-filter="acrylics"
+        >
+          Acrylics
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-service-filter="dip"
+        >
+          Dip Manicures
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-service-filter="pedicures"
+        >
+          Spa Pedicures
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          role="tab"
+          aria-selected="false"
+          data-service-filter="waxing"
+        >
+          Waxing
+        </button>
+      </div>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      {
+        SERVICES.map((service) => (
+          <article class="service-card reveal" data-category={service.category}>
+            <div class="service-top">
+              <span class="service-badge">{service.badge}</span>
+              <span class="service-duration">Approx. {service.duration}</span>
+            </div>
+
+            <h3>{service.name}</h3>
+            <p class="service-desc">{service.description}</p>
+
+            <ul class="service-highlights">
+              {service.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="service-foot">
+              <span class="service-cat-label">{service.categoryLabel}</span>
+              <button
+                type="button"
+                class="service-cta js-open-booking"
+                data-service={service.bookingValue}
+              >
+                Request Service &rarr;
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="walkin-banner reveal">
+      <div>
+        <h3>Same-day walk-ins &amp; quick call-ahead seating.</h3>
+        <p>
+          Open Monday through Saturday, 10:00 AM to 7:00 PM at Brookside Shopping Center. Call ahead
+          for current wait times or send an appointment request in seconds.
+        </p>
+      </div>
+      <div class="walkin-actions">
+        <a href={BUSINESS.phoneHref} class="btn btn-gold btn-sm">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+        <button type="button" class="btn btn-outline-light btn-sm js-open-booking">
+          Text / Request Time
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

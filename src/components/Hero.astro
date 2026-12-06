@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="hero-meta-row">
+        <span class="hero-location-tag">{BUSINESS.shoppingCenter} · {BUSINESS.city}, {BUSINESS.state}</span>
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Mon–Sat · 10 AM – 7 PM</span>
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        Polished Craft.<br />
+        <em>Effortless Grace.</em>
+      </h1>
+
+      <p class="hero-lead">
+        A spotless, welcoming Roanoke nail salon in Brookside Shopping Center trusted by local
+        regulars for nearly three decades. Come in for refined SNS &amp; OPI dip manicures,
+        sculpted acrylics, restorative spa pedicures, custom nail art, and gentle waxing.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-obsidian js-open-booking">
+          Request Appointment
+        </button>
+        <a href="#services" class="btn btn-outline-dark">
+          Explore Service Menu
+        </a>
+      </div>
+
+      <div class="hero-proof-grid">
+        <div class="proof-item">
+          <span class="proof-label">Google Rating</span>
+          <span class="proof-val">{BUSINESS.rating} ★ across {BUSINESS.reviewCount} reviews</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-label">Hours</span>
+          <span class="proof-val">Mon–Sat 10 AM – 7 PM · Sun Closed</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-label">Walk-Ins &amp; Booking</span>
+          <span class="proof-val">Walk-ins welcome · Call (540) 563-3031</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-label">Brookside Access</span>
+          <span class="proof-val">Free plaza lot · Wheelchair accessible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <figure class="hero-frame hero-frame-primary">
+        <Image
+          src={SHOP_IMAGES.spaPedicure}
+          alt="Coordinated dusty rose manicure and spa pedicure at Magic Nails Roanoke"
+          widths={[480, 760, 1080]}
+          sizes="(max-width: 720px) 48vw, (max-width: 1080px) 52vw, 32vw"
+          format="webp"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <div class="hero-frame-stack">
+        <figure class="hero-frame hero-frame-secondary">
+          <Image
+            src={SHOP_IMAGES.acrylicSet2}
+            alt="Almond pink French tip acrylics with hand-painted hibiscus florals from Magic Nails"
+            widths={[420, 680]}
+            sizes="(max-width: 720px) 45vw, 24vw"
+            format="webp"
+            quality={84}
+            loading="eager"
+          />
+        </figure>
+        <figure class="hero-frame hero-frame-tertiary">
+          <Image
+            src={SHOP_IMAGES.frenchTipManicure}
+            alt="Crisp square blush French tip manicure with fine silver metallic accents"
+            widths={[420, 680]}
+            sizes="(max-width: 720px) 45vw, 24vw"
+            format="webp"
+            quality={84}
+            loading="eager"
+          />
+        </figure>
+      </div>
+
+      <div class="hero-floating-card">
+        <div class="hero-floating-stars" aria-label="4.5 out of 5 stars">★★★★★</div>
+        <strong>29+ Years of Loyal Regulars</strong>
+        <span>6441 Williamson Rd · Brookside Shopping Center</span>
+      </div>
+    </div>
+  </div>
+</section>

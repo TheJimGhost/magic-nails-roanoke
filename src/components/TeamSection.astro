@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import { AMENITIES, SHOP_IMAGES, TEAM_HIGHLIGHTS } from "../data/business";
+---
+
+<section class="section section-obsidian" id="team">
+  <div class="container team-layout">
+    <div class="team-media reveal">
+      <figure class="team-photo-card">
+        <Image
+          src={SHOP_IMAGES.dipPowderBar}
+          alt="Authentic SNS Gelous Color and OPI Powder Perfection dip powder jars stocked at Magic Nails"
+          widths={[360, 620]}
+          sizes="(max-width: 720px) 46vw, 24vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <figcaption>Authentic SNS &amp; OPI Dip Color Bar</figcaption>
+      </figure>
+
+      <figure class="team-photo-card">
+        <Image
+          src={SHOP_IMAGES.acrylicSet3}
+          alt="Smooth pastel lilac almond dip manicure photographed over a spotless marble station"
+          widths={[360, 620]}
+          sizes="(max-width: 720px) 46vw, 24vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <figcaption>Refined Shape &amp; Spotless Stations</figcaption>
+      </figure>
+    </div>
+
+    <div class="team-copy reveal">
+      <span class="eyebrow eyebrow-gold">Responsive Team &amp; Hospitality</span>
+      <h2 class="section-title section-title-light">
+        Familiar Faces Who <em>Remember Your Style</em>
+      </h2>
+      <p class="section-intro section-intro-light">
+        Clients mention our technicians by name because they genuinely listen — checking nail
+        thickness, refining shapes smoothly, and creating an upbeat, friendly room where walk-ins
+        and longtime regulars alike feel right at home.
+      </p>
+
+      <div class="team-list">
+        {
+          TEAM_HIGHLIGHTS.map((member) => (
+            <article class="team-card">
+              <div class="team-initials" aria-hidden="true">{member.initials}</div>
+              <div>
+                <h3>{member.name}</h3>
+                <span class="team-role">{member.role}</span>
+                <p>{member.note}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="amenities-list" aria-label="Salon amenities and accessibility">
+        {AMENITIES.map((item) => <span class="amenity-chip">{item}</span>)}
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-rose js-open-booking"
+        data-tech="Jack / Jackson (Nail Art & Shaping)"
+      >
+        Request Jack, Tracy, Melo, or Next Chair
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-obsidian" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-info reveal">
+      <span class="eyebrow eyebrow-gold">Brookside Shopping Center</span>
+      <h2 class="section-title section-title-light">
+        Visit Us on <em>Williamson Road</em>
+      </h2>
+      <p class="section-intro section-intro-light">
+        Conveniently located in Brookside Shopping Center with easy, free pull-in parking right out
+        front and wheelchair-accessible entry, parking, and restroom facilities.
+      </p>
+
+      <div class="visit-details">
+        <div class="visit-block">
+          <h3>Address</h3>
+          <p class="visit-address">
+            {BUSINESS.name}<br />
+            {BUSINESS.shoppingCenter}<br />
+            {BUSINESS.street}<br />
+            {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+          </p>
+          <p class="visit-sub-note">Plus Code {BUSINESS.plusCode}</p>
+        </div>
+
+        <div class="visit-block">
+          <h3>Phone &amp; Walk-Ins</h3>
+          <p class="visit-phone">
+            <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+          </p>
+          <p class="visit-sub-note">
+            Walk-ins welcome Mon–Sat. Call ahead for same-day chair availability or send an instant
+            appointment request online.
+          </p>
+        </div>
+      </div>
+
+      <div class="hours-card">
+        <div class="hours-card-head">
+          <h3>Hours of Operation</h3>
+          <span class="status-pill status-pill-dark js-open-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="js-status-text">Mon–Sat · 10 AM – 7 PM</span>
+          </span>
+        </div>
+
+        <dl class="hours-list" id="hours-list">
+          {
+            HOURS_ROWS.map((row) => (
+              <div
+                class:list={["hours-row", { "is-closed-day": row.isClosed }]}
+                data-day={row.dayIndex}
+              >
+                <dt>{row.label}</dt>
+                <dd>{row.hours}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="visit-cta-row">
+        <button type="button" class="btn btn-rose js-open-booking">
+          Request Appointment
+        </button>
+        <a
+          href={BUSINESS.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light"
+        >
+          Get Google Maps Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="visit-map-col reveal">
+      <div class="map-frame">
+        <iframe
+          title={`Magic Nails location map at ${BUSINESS.fullAddress} in ${BUSINESS.shoppingCenter}`}
+          src={BUSINESS.osmEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+
+      <div class="map-footer-card">
+        <Image
+          src={SHOP_IMAGES.exteriorStorefront}
+          alt="Illuminated Magic Nails sign at 6441 Williamson Rd in Brookside Shopping Center"
+          widths={[160, 280]}
+          sizes="92px"
+          format="webp"
+          quality={82}
+          class="map-thumb"
+          loading="lazy"
+        />
+        <div>
+          <strong>Look for the Illuminated Magic Nails Sign</strong>
+          <p>
+            Suite 6441 inside Brookside Shopping Center on Williamson Rd in North Roanoke — plenty
+            of free level parking right outside the door.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

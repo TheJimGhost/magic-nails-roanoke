@@ -1,0 +1,31 @@
+---
+import { CRAFT_PILLARS } from "../data/business";
+---
+
+<section class="section section-linen" id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Magic Nails Standard</span>
+      <h2 class="section-title">
+        Spotless Care, <em>Unhurried Detail</em>
+      </h2>
+      <p class="section-intro">
+        Whether you have visited us on Williamson Road for decades or are stopping into Brookside
+        Shopping Center for your very first dip manicure, every service centers on cleanliness,
+        clear communication, and refined finishing.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      {
+        CRAFT_PILLARS.map((pillar) => (
+          <article class="pillar-card reveal">
+            <span class="pillar-num" aria-hidden="true">{pillar.number}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

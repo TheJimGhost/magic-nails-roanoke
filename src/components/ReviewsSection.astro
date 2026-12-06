@@ -1,0 +1,61 @@
+---
+import { BUSINESS, CLIENT_REVIEWS } from "../data/business";
+---
+
+<section class="section section-linen" id="reviews">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Verified Google Reviews</span>
+        <h2 class="section-title">
+          Loved by <em>Roanoke Regulars</em>
+        </h2>
+        <p class="section-intro">
+          Real words from Brookside and Williamson Road guests — from first-time walk-ins to
+          clients who have trusted Magic Nails for nearly thirty years.
+        </p>
+      </div>
+
+      <div class="rating-summary-card">
+        <span class="rating-score">{BUSINESS.rating}</span>
+        <div>
+          <div class="rating-stars" aria-label="4.5 out of 5 stars on Google">★★★★★</div>
+          <div class="rating-meta">Based on {BUSINESS.reviewCount} Google reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        CLIENT_REVIEWS.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                {"★".repeat(review.rating)}
+              </span>
+              <span class="review-tag">{review.highlight}</span>
+            </div>
+
+            <p class="review-quote">“{review.text}”</p>
+
+            <footer class="review-author">
+              <strong>{review.author}</strong>
+              <span>Google · {review.date}</span>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-foot reveal">
+      <a
+        href={BUSINESS.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-dark"
+      >
+        Read All {BUSINESS.reviewCount} Reviews on Google Maps &rarr;
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand-name">{BUSINESS.name}</p>
+        <p>
+          Full-service nail salon at {BUSINESS.shoppingCenter} on Williamson Road in Roanoke,
+          Virginia — trusted for spotless care, SNS &amp; OPI dip manicures, sculpted acrylics,
+          restorative spa pedicures, custom nail art, and waxing.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#experience">The Salon Standard</a></li>
+          <li><a href="#services">Services Menu</a></li>
+          <li><a href="#team">Team &amp; Amenities</a></li>
+          <li><a href="#portfolio">Nail Portfolio</a></li>
+          <li><a href="#reviews">Verified Reviews</a></li>
+          <li><a href="#visit">Hours &amp; Brookside Map</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Hours</h4>
+        <ul class="footer-links">
+          <li>{BUSINESS.shoppingCenter}</li>
+          <li>{BUSINESS.fullAddress}</li>
+          <li><a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a></li>
+          <li>Mon–Sat: 10:00 AM – 7:00 PM</li>
+          <li>Sunday: Closed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyright-year">2026</span> {BUSINESS.name} · Roanoke, Virginia</span>
+      <span>Walk-Ins Welcome · Credit &amp; Debit Accepted · Wheelchair Accessible</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick salon actions">
+  <a href={BUSINESS.phoneHref}>Call Salon</a>
+  <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer">Directions</a>
+  <button type="button" class="sticky-book js-open-booking">Request Time</button>
+</div>
